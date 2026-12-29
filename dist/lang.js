@@ -53,8 +53,8 @@ const english={
 '已完成一次练习':'Session complete','第二遍有没有更早点明结论？把你最满意的一句留给下次面试。':'Did you get to the point sooner? Save your best line for your next interview.',
 '保存为项目故事':'Save as a project story','回首页':'Home'
 }
-let lang='zh'
-try{lang=(localStorage.sfPublicLanguage)==='en'?'en':'zh'}catch{}
+let lang='en'
+try{lang=(localStorage.sfPublicLanguage)==='zh'?'zh':'en'}catch{}
 function tr(t){
  if(lang==='zh')return t
  return t.split(' · ').map(part=>{
@@ -92,3 +92,5 @@ const languages='<div class="languages" role="group" aria-label="Language / 语�
 function setLanguage(b){lang=b.dataset.language;try{localStorage.sfPublicLanguage=lang}catch{}localise();document.querySelector('#chaos')?.contentWindow?.syncLanguage?.()}
 new MutationObserver(localise).observe(document.body,{subtree:true,childList:true})
 Object.assign(english,{'学习中心':'Learn','我的档案':'My profile','学习':'Learn','讲讲你的工作。我应该关注什么？':'Walk me through your work. What should I pay attention to?'})
+
+Object.assign(english,{'成长记录':'My progress','进度':'Progress'})
