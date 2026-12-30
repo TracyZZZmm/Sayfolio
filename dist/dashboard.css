@@ -1,0 +1,47 @@
+body{background:#f5f6fb;--p:#5749ce;--l:#e5e7f0;color:#1a2039}
+aside{padding:30px 18px}aside nav{margin-top:30px}aside nav button{border-radius:10px;font-size:15px}
+.sf{max-width:1150px;margin:auto;padding-bottom:24px}
+.sfGrid{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;margin-bottom:22px}
+.sfGrid>*{min-width:0}
+.sfHead,.sfTitle,.summary,.sfHero footer,.sfHero>div{display:flex;align-items:center;gap:12px}
+.sfTitle,.sfHead{justify-content:space-between}
+.sfTitle{margin:0 0 24px}.sfTitle h1{font-size:clamp(23px,2.1vw,32px);margin:0;overflow-wrap:anywhere;line-height:1.25}
+.sf time{font-size:14px;color:#686e88}
+.sfPanel,.sfHero{border-radius:21px;padding:24px;background:white;border:1px solid var(--l);box-shadow:0 4px 10px #14215103}
+.sf h2{font-size:18px;margin:0;line-height:1.35;letter-spacing:-.3px}
+.sfPanel>.sfHead{margin-bottom:6px;min-height:32px}
+.sf button.text{padding:4px;font-size:13px;color:var(--p)}
+.sfHero{isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(ellipse at 99% 8%,#8479e1,transparent 58%),linear-gradient(120deg,#1d204d,#453da3);color:white;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:34px;border:none}
+.sfHero>div{color:#e0e0ff;font-size:12px;letter-spacing:1.6px;font-weight:650;gap:8px}
+.sfHero>span{font-size:14px;color:#e3e3ff;max-width:70%}
+.sfHero h2{font-size:clamp(24px,2.2vw,34px);max-width:73%;margin:16px 0 7px;letter-spacing:-.8px}
+.sfHero img{position:absolute;width:43%;top:48%;right:-4%;transform:translateY(-50%);z-index:-1}
+.sfHero footer{margin-top:30px;flex-wrap:wrap;gap:10px}
+.sfHero button{font-size:14px;padding:12px 16px}
+.sfStart{color:#312d78;background:#fff}.sfLong{background:#ffffff16;border:1px solid #ffffff50;color:white;backdrop-filter:blur(8px)}
+.sfHero button:hover{background:#e7e5ff;color:#282856}
+.summary{gap:18px;margin:18px 0 20px}
+.wheel{border-radius:50%;background:conic-gradient(var(--p) var(--pct),#efeff7 0);padding:8px;flex:none}
+.wheel b{width:72px;height:72px;border-radius:50%;background:white;display:grid;place-items:center;font-size:21px}
+.summary small,.sfPanel small{color:#747b91;font-size:13px;display:block;margin-top:5px}
+.metrics{display:flex;text-align:center;border-top:1px solid var(--l);padding-top:14px}
+.metrics>div{flex:1;color:#737991;font-size:13px}.metrics>div+div{border-left:1px solid var(--l)}
+.metrics b{display:block;color:#222b46;font-size:21px}.metrics>div:first-child b{color:#168371}.metrics>div:nth-child(2) b{color:#b56619}
+.sfReview{background:#fdf1df;color:#885118;width:100%;margin:12px 0}
+.sfRail{display:grid;gap:20px;align-content:start}
+.sf .courseLine,.sf .toolLine{display:flex;align-items:center;width:100%;gap:14px;text-align:left;background:none;padding:15px 0;border-radius:0;font-size:15px;font-weight:550}
+.sf .courseLine:hover,.sf .toolLine:hover{color:var(--p);background:#fafaff}
+.courseLine+.courseLine,.toolLine+.toolLine{border-top:1px solid #eff0f6}
+.courseLine>span,.toolLine>span{flex:1}
+.courseLine i{width:38px;height:38px;background:#eeedff;color:#5a50ca;border-radius:11px;display:grid;place-items:center}
+.courseLine:nth-child(3n) i{background:#e1f6f1;color:#188574}
+.courseLine:nth-child(3n+1) i{background:#fff1df;color:#b86524}
+.courseLine b{font-size:13px;color:#686e88;font-weight:500;white-space:nowrap}
+.meter{height:5px;margin-top:7px;display:flex;border-radius:5px;overflow:hidden;background:#eff0f6}
+.meter em{background:#23a48a}.meter em+em{background:#eda34a}
+.sf .toolLine{padding:13px 0}.toolLine svg:first-child{color:#6259bb}
+.sf button>svg:last-child{color:#989db4;width:16px}
+.sfRail h2{margin-bottom:9px}
+@media(max-width:1100px){.sfGrid{gap:14px;grid-template-columns:1.25fr 1fr}.sfPanel,.sfHero{padding:18px}.sfHero button{padding:10px}.sfHero img{top:40%}}
+@media(max-width:890px){.sfGrid{grid-template-columns:1fr}.sfHero img{max-width:210px;right:0}.sfHero{min-height:230px}.sfGrid>.sfPanel:nth-child(3){order:4}}
+@media(max-width:720px){.sfTitle{margin:24px 0 16px}.sfHero{padding:22px;min-height:216px}.sfHero h2{margin:14px 0 6px;font-size:23px}.sfHero img{right:-5%;width:44%;top:39%}.sfHero footer{margin-top:22px;gap:8px}.sfHero>span{font-size:13px}.sf .courseLine{gap:9px;font-size:14px}.sfRail{gap:14px}.summary{margin:10px 0 14px}.wheel b{width:56px;height:56px;font-size:18px}.sf time{font-size:12px}.sfHero button{font-size:13px}.sf .sfTitle button{flex:none}.sfHero h2{max-width:72%}.sf .sfPanel{padding:17px}.sfHero footer button{padding:10px 11px}}

@@ -64,4 +64,3 @@ function unit(i,manual=false){let l=lessons[i];me.byUnit??={};if(manual)me.byUni
 
 function keep(i){let text=line(lessons[i][3]);if(!db.notes.some(x=>x.text===text)){db.notes.unshift({type:1,title:lessons[i][lang==='zh'?0:1],text,t:Date.now()});persist()}go(3)}
 function rerun(t){let x=db.log.find(v=>v.t===t);if(x.s>=66){let p=me.projects.find(v=>v.seed===x.s-66);if(p)me.selected=p.id;presentProject()}else if(x.s>=16)askQ(x.s-15);else if(x.s>=6)demo(x.s-6);else start(x.s)}
-go(0)
