@@ -1,0 +1,19 @@
+# Sayfolio repository instructions
+
+## Start every new chat or resumed task
+
+1. Read PROJECT_STATUS.md first, then inspect the relevant code and tests before planning or editing. Check the actual branch, HEAD, working tree and relevant upstream changes. With remote-only access, verify the target ref and commit on GitHub.
+2. Reconcile any mismatch with the code. Preserve unrelated work. Do not assume a local copy, GitHub main and the deployed sites are identical.
+
+## Keep the handoff current
+
+- Update PROJECT_STATUS.md whenever a development task finishes, including work left uncommitted. Include a meaningful status update in every code commit, preferably in the same commit. Check the staged changes before committing.
+- Record the working branch, completed work, design decisions, checks run and their results, remaining risks and next action. Mark unfinished, unverified, merged and deployed work accurately. Use a prior verified SHA or PR as a baseline, never a placeholder for the commit being created.
+- Carry the update through review and merge. Refresh the branch and release state after a merge or deployment. A status-only commit does not require another status commit. Keep the file concise and replace obsolete notes.
+- If the repository cannot be updated, state what remains unsynced. Do not claim a push or deployment without verification.
+
+## Project boundaries
+
+- Use feature branches and review before merging unless the user explicitly directs otherwise. Keep Corporate Chaos inside Sayfolio. Keep the public app separate from personal data and other projects.
+- Never record credentials, tokens, private URLs, real personal profiles, employer or client details, user answers, audio, or raw logs in project notes. Use fictional examples in tests and documentation.
+- Preserve bilingual UI, user input and existing progress identifiers. Run relevant checks and report anything untested.
