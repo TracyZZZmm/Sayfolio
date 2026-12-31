@@ -1,0 +1,48 @@
+name: Sayfolio checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node validate.cjs && node --test
+      - name: Install browser driver
+        run: python3 -m pip install playwright==1.51.0
+      - name: Test the guest dashboard and grammar dialog
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory dist &
+          trap 'kill $!' EXIT
+          python3 - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(channel='chrome')
+              page = browser.new_page(viewport={'width': 1360, 'height': 850})
+              errors = []
+              page.on('pageerror', lambda error: errors.append(str(error)))
+              page.goto('http://127.0.0.1:8080')
+              page.locator('[data-language=en]:visible').first.click()
+              page.reload()
+              grammar = page.get_by_text('Grammar only', exact=True).first
+              grammar.wait_for(timeout=8000)
+              page.screenshot(path='screens/home.png', animations='disabled')
+              grammar.click()
+              page.locator('#gcInput').fill('She have a meeting.')
+              page.locator('#gcCheck').click()
+              assert page.locator('#gcResult').inner_text() == 'She has a meeting.'
+              page.screenshot(path='screens/grammar.png', animations='disabled')
+              page.keyboard.press('Escape')
+              page.locator('[data-language=zh]:visible').first.click()
+              page.get_by_text('只改语法', exact=True).first.wait_for(timeout=8000)
+              assert not errors, errors
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: guest-screens
+          path: screens/*.png
+          retention-days: 7
