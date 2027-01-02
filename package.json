@@ -1,0 +1,16 @@
+{
+  "name": "sayfolio",
+  "version": "0.4.0",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && node scripts/serve.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "npm run build && node --test tests/*.test.cjs",
+    "test:browser": "npm run build && node --test tests/*.browser.cjs",
+    "privacy": "node scripts/privacy.mjs",
+    "release:check": "npm run check && npm test && npm run privacy && npm run test:browser"
+  },
+  "devDependencies": { "playwright": "1.60.0" }
+}

@@ -36,21 +36,36 @@ function sfIdeas(text){
 function readExperience(){
  modal([bi('导入工作经历','Import experience'),'<div id="sfImport" data-original>'+tiny('在 LinkedIn 下载个人数据后解压，选择 Positions.csv。也可直接粘贴 Experience 或职位描述。','Unzip your LinkedIn data export and select Positions.csv, or paste your Experience section or job description.')+'<p><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/mypreferences/d/download-my-data">'+bi('前往 LinkedIn 下载数据 ↗','Get my LinkedIn data ↗')+'</a></p><label>'+bi('导入职位 CSV 或项目笔记 TXT','Import positions CSV or project notes TXT')+'<input type="file" accept=".csv,.txt" id="sfFile"></label><label hidden id="sfPick">'+bi('选择一段经历','Choose a role')+'<select id="sfRoles"></select></label><label>'+bi('工作描述或项目笔记','Role description or project notes')+'<textarea id="sfText" rows="5" placeholder="I built reports for the operations team…"></textarea></label>'+privacyLine()+'<button class="primary" id="sfSuggest">'+bi('看看哪些经历可以讲','Find project ideas')+'</button><div aria-live="polite" id="sfIdeas"></div></div>'])
  const q=id=>D.querySelector('#sf'+id),file=q('File'),text=q('Text'),roles=q('Roles'),pick=q('Pick'),ideas=q('Ideas')
- let positions=[]
- function fill(){const pos=positions[roles.selectedIndex];text.value=[pos.role,pos.body].filter(Boolean).join('\n');ideas.replaceChildren()}
- roles.onchange=fill;text.oninput=()=>ideas.replaceChildren()
+ let positions=[],imported=false,revision=0
+ function resetImport(){
+  positions=[];pick.hidden=true;roles.replaceChildren();ideas.replaceChildren()
+  if(imported)text.value=''
+  imported=false
+ }
+ function fill(){const pos=positions[roles.selectedIndex];text.value=[pos.role,pos.body].filter(Boolean).join('\n');ideas.replaceChildren();imported=true}
+ roles.onchange=fill
+ text.oninput=()=>{revision++;ideas.replaceChildren()}
+ D.addEventListener('close',()=>{
+  revision++;resetImport();file.value='';text.value=''
+ },{once:true})
  file.onchange=async()=>{
-  const f=file.files[0];if(!f)return
-  ideas.replaceChildren();pick.hidden=true;roles.replaceChildren()
+  const f=file.files[0],request=++revision
+  resetImport()
+  if(!f)return
+  const current=()=>request===revision&&D.open&&file.isConnected&&file.files[0]===f
   try{
    if(f.size>1000000||!/\.(txt|csv)$/i.test(f.name))throw Error()
    const raw=await f.text()
-   if(!file.isConnected||file.files[0]!==f)return
-   if(/\.txt$/i.test(f.name)){text.value=raw;return}
+   if(!current())return
+   if(/\.txt$/i.test(f.name)){text.value=raw;imported=true;return}
    positions=sfPositions(raw);if(!positions.length)throw Error()
    positions.forEach((p,i)=>roles.add(new Option([p.role,p.company].filter(Boolean).join(' · ')||String(i+1),i)))
    pick.hidden=false;fill()
-  }catch{ideas.innerHTML=bi('无法读取，请选择小于 1 MB 的职位 CSV 或 TXT，也可以粘贴文字。','Choose a positions CSV or TXT under 1 MB, or paste the text.')}
+  }catch{
+   if(!current())return
+   resetImport()
+   ideas.innerHTML=bi('无法读取，请选择不超过 1 MB 的职位 CSV 或 TXT，也可以粘贴文字。','Choose a positions CSV or TXT up to 1 MB, or paste the text.')
+  }
  }
  q('Suggest').onclick=()=>{
   const raw=text.value.trim(),role=pick.hidden?'':(positions[roles.selectedIndex]?.role||'')
