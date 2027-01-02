@@ -40,8 +40,9 @@ function readExperience(){
  function fill(){const pos=positions[roles.selectedIndex];text.value=[pos.role,pos.body].filter(Boolean).join('\n');ideas.replaceChildren()}
  roles.onchange=fill;text.oninput=()=>ideas.replaceChildren()
  file.onchange=async()=>{
-  const f=file.files[0];if(!f)return
-  ideas.replaceChildren();pick.hidden=true;roles.replaceChildren()
+  const f=file.files[0];
+  positions=[];text.value='';ideas.replaceChildren();pick.hidden=true;roles.replaceChildren()
+  if(!f)return
   try{
    if(f.size>1000000||!/\.(txt|csv)$/i.test(f.name))throw Error()
    const raw=await f.text()
@@ -50,7 +51,7 @@ function readExperience(){
    positions=sfPositions(raw);if(!positions.length)throw Error()
    positions.forEach((p,i)=>roles.add(new Option([p.role,p.company].filter(Boolean).join(' · ')||String(i+1),i)))
    pick.hidden=false;fill()
-  }catch{ideas.innerHTML=bi('无法读取，请选择小于 1 MB 的职位 CSV 或 TXT，也可以粘贴文字。','Choose a positions CSV or TXT under 1 MB, or paste the text.')}
+  }catch{if(!file.isConnected||file.files[0]!==f)return;positions=[];text.value='';pick.hidden=true;roles.replaceChildren();ideas.innerHTML=bi('无法读取，请选择小于 1 MB 的职位 CSV 或 TXT，也可以粘贴文字。','Choose a positions CSV or TXT under 1 MB, or paste the text.')}
  }
  q('Suggest').onclick=()=>{
   const raw=text.value.trim(),role=pick.hidden?'':(positions[roles.selectedIndex]?.role||'')
