@@ -5,3 +5,7 @@ node_modules/
 private/
 *.pem
 *.key
+
+/dist/
+/playwright-report/
+/test-results/

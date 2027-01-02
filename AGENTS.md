@@ -21,3 +21,9 @@
 ## Blocker recovery
 
 - Diagnose failures, try safe alternatives, verify the result and resume the original task. If user action is essential, give exact steps and a clear next action. Never claim unrun tests or successful writes. Use PR-only delivery unless explicitly authorized to merge.
+
+## Development and release
+
+- Edit `src/`, `content/`, `assets/` and `public/`. Build with `npm run build`. Keep the public file allowlist and script load order current. Treat `dist/` as generated output.
+- Run `npm ci`, install the Playwright Chromium browser, then run `npm run release:check`. Record the results and any coverage gaps in the handoff.
+- Keep private copies, profiles and source material outside the checkout. Review the staged diff for secrets, personal details and content rights before committing. Publish the checked public artifact by manually running the Pages workflow from `main` after maintainer review.
