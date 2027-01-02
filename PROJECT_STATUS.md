@@ -41,3 +41,10 @@
 本次核对了 GitHub 合并记录、脚本入口、训练和进度逻辑。未修改运行代码，未执行浏览器回归。根目录运行 `node validate.cjs` 可检查游戏模拟流程，不能替代整个应用的测试。用 `python3 -m http.server 8080 --bind 127.0.0.1 --directory dist` 本地预览。
 
 每次新会话先读本文件和相关源码。开发任务完成或提交代码时同步更新本文件，具体规则见 [AGENTS.md](AGENTS.md)。
+
+## 2027-01-02 release sync handoff
+
+- Working branch: `feature/public-release-sync-20270102`; verified main baseline `576159ca9e3723ec01f347256fdd290da41c454c`.
+- Reconstructed import replacement/failure cleanup in `dist/onboard.js`; stale async failure callbacks are ignored. Commit `c212047365a9747e9a6a84946ec8ed1dabd369b1`.
+- Prior session reported syntax checks, game validation and four import tests passing on its local patch. That exact patch and test file are unavailable in this session; the reconstructed patch has not been executed or browser-tested. Do not treat earlier results as verification of this commit.
+- Next: restore regression tests, verify modal close/reopen and overlapping file reads, run syntax and browser checks, confirm content redistribution rights and mobile voice behavior before merging. Public deployment asset parity is not byte-verified. No private profile data added. Main and deployment unchanged by this branch.
