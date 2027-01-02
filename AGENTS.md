@@ -17,3 +17,7 @@
 - Use feature branches and review before merging unless the user explicitly directs otherwise. Keep Corporate Chaos inside Sayfolio. Keep the public app separate from personal data and other projects.
 - Never record credentials, tokens, private URLs, real personal profiles, employer or client details, user answers, audio, or raw logs in project notes. Use fictional examples in tests and documentation.
 - Preserve bilingual UI, user input and existing progress identifiers. Run relevant checks and report anything untested.
+
+## Blocker recovery
+
+- Diagnose failures, try safe alternatives, verify the result and resume the original task. If user action is essential, give exact steps and a clear next action. Never claim unrun tests or successful writes. Use PR-only delivery unless explicitly authorized to merge.
