@@ -16,6 +16,8 @@ Updated 2027-01-02. Development branch `feature/engineering-restructure` starts 
 - Three headless Chromium regressions passed against the built site via local HTTP. They exercise native file import and cleanup, mobile-sized typing and language switching with persisted progress, and Corporate Chaos results saved to speaking history.
 - The privacy scan passed for the 17-file public artifact. The build references and bytes were checked against the public source allowlist.
 
+- PR #4 exposed a browser setup failure on the Ubuntu 26.04 hosted image. Verification and publishing now target Ubuntu 24.04, supported by the locked Playwright version.
+
 ## Before publishing
 
 - Review content distribution rights. Coverage links refer to topics or indexed entries. Progress measures attempted questions and review marks, and estimates use fixed per-question times.
